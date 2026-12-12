@@ -48,7 +48,7 @@ const otrosProyectos = proyectosCliente.filter((p) => p.slug !== proyecto.slug).
 
     <div class="flex flex-wrap gap-2 mb-10">
       {proyecto.tags.map((tag) => (
-        <span class="text-xs font-mono uppercase tracking-wide border border-cream/20 text-cream/70 px-3 py-1.5 rounded-full">{tag}</span>
+        <span class="text-xs font-mono border border-cream/20 text-cream/70 px-3 py-1.5 rounded-full">{tag}</span>
       ))}
     </div>
   </section>
@@ -60,7 +60,7 @@ const otrosProyectos = proyectosCliente.filter((p) => p.slug !== proyecto.slug).
           <img src={proyecto.imagenPortada} alt={proyecto.titulo} class="w-full rounded-md mb-10 object-cover" />
         ) : (
           <div class="w-full aspect-video rounded-md mb-10 flex items-center justify-center bg-[repeating-linear-gradient(135deg,theme(colors.sea.3)_0px,theme(colors.sea.3)_2px,theme(colors.sea.2)_2px,theme(colors.sea.2)_4px)]">
-            <span class="font-mono text-xs uppercase tracking-wide text-cream/30">Imagen pendiente</span>
+            <span class="font-mono text-xs text-cream/30">Imagen pendiente</span>
           </div>
         )}
 
@@ -163,14 +163,14 @@ const otrosProyectos = proyectosCliente.filter((p) => p.slug !== proyecto.slug).
                 <img src={p.imagenPortada} alt={p.titulo} class="w-full aspect-[4/3] object-cover rounded-md mb-4" />
               ) : (
                 <div class="w-full aspect-[4/3] rounded-md mb-4 flex items-center justify-center bg-[repeating-linear-gradient(135deg,theme(colors.sea.3)_0px,theme(colors.sea.3)_2px,theme(colors.sea.2)_2px,theme(colors.sea.2)_4px)]">
-                  <span class="font-mono text-[.65rem] uppercase tracking-wide text-cream/30">Imagen pendiente</span>
+                  <span class="font-mono text-[.65rem] text-cream/30">Imagen pendiente</span>
                 </div>
               )}
-              <div class="font-mono text-[.65rem] uppercase tracking-wide text-cream/40 mb-1.5">{p.año}</div>
+              <div class="font-mono text-[.65rem] text-cream/40 mb-1.5">{p.año}</div>
               <h3 class="font-sans font-extrabold text-lg mb-2 group-hover:text-ochre-light transition-colors">{p.titulo}</h3>
               <div class="flex flex-wrap gap-1.5">
                 {p.tags.slice(0, 2).map((tag) => (
-                  <span class="text-[.7rem] font-mono uppercase tracking-wide border border-cream/20 text-cream/60 px-2 py-1 rounded-full">{tag}</span>
+                  <span class="text-[.7rem] font-mono border border-cream/20 text-cream/60 px-2 py-1 rounded-full">{tag}</span>
                 ))}
               </div>
             </a>
