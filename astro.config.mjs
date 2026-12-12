@@ -13,7 +13,11 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Las fichas de proyecto (/servicios/<proyecto>) ya no se enlazan desde ninguna página.
-      filter: (page) => !/\/servicios\/[^/]+\/?$/.test(new URL(page).pathname),
+      // Las páginas legales llevan noindex y tampoco van al sitemap.
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        return !/\/servicios\/[^/]+\/?$/.test(path) && !/^\/(aviso-legal|politica-privacidad|politica-cookies)\/?$/.test(path);
+      },
     }),
   ],
 });

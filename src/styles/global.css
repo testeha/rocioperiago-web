@@ -55,18 +55,18 @@ textarea:focus-visible {
 
 /* ── Componentes reutilizables ─────────────────────────────── */
 
+/* Etiquetas en minúscula y sin espaciado (dic. 2026): las mayúsculas espaciadas
+   sobre cada título son uno de los rasgos más típicos de las webs hechas con plantilla o IA. */
 .dateline {
-  @apply font-mono uppercase text-ochre-light;
-  font-size: 0.72rem;
+  @apply font-mono text-ochre-light;
+  font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.4px;
 }
 
 .kicker {
-  @apply font-mono uppercase;
-  font-size: 0.72rem;
+  @apply font-mono;
+  font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.4px;
 }
 
 .eyebrow-ochre {

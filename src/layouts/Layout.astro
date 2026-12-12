@@ -9,10 +9,39 @@ interface Props {
   title: string;
   description: string;
   transparentHero?: boolean;
+  /** Título completo para Google, sin el sufijo « · Rocío Periago» */
+  fullTitle?: string;
+  /** Páginas que no deben salir en Google (legales) */
+  noindex?: boolean;
+  /** Imagen para compartir en redes (1200×630) */
+  image?: string;
 }
 
-const { title, description, transparentHero = false } = Astro.props;
+const { title, description, transparentHero = false, fullTitle, noindex = false, image = '/og-rocio-periago.jpg' } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const pageTitle = fullTitle ?? `${title} · Rocío Periago`;
+const imageURL = new URL(image, Astro.site);
+
+// Datos estructurados de persona (solo en portada): ayudan a Google a reconocerla como periodista.
+// Todos los datos salen de la propia web (Sobre mí › Reconocimientos, pie, contacto).
+const esPortada = Astro.url.pathname === '/';
+const persona = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Rocío Periago',
+  jobTitle: 'Periodista freelance',
+  url: 'https://rocioperiago.com/',
+  image: new URL('/images/rocio-periago.webp', Astro.site).href,
+  email: 'mailto:rocio.periago@gmail.com',
+  description:
+    'Periodista especializada en desarrollo, migraciones, derechos humanos y medio ambiente, con un enfoque de periodismo de soluciones.',
+  knowsAbout: ['Desarrollo', 'Migraciones', 'Derechos humanos', 'Medio ambiente', 'Periodismo de soluciones', 'Storytelling'],
+  award: [
+    'Premio Ciudad de Alcalá 2020',
+    'Premio Prensa Manos Unidas 2017',
+  ],
+  sameAs: ['https://linkedin.com/in/rocioperiago', 'https://www.instagram.com/rocioperiago'],
+};
 ---
 
 <!doctype html>
@@ -25,16 +54,25 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
 
-    <title>{title} · Rocío Periago</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={`${title} · Rocío Periago`} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rocío Periago toma notas en su cuaderno durante un reportaje" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Rocío Periago" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imageURL} />
+    {esPortada && <script type="application/ld+json" set:html={JSON.stringify(persona)} />}
   </head>
   <body class="min-h-screen flex flex-col">
     <Nav />

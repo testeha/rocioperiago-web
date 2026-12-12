@@ -6,41 +6,48 @@ import { trabajosDestacados } from '../data/trabajos';
 
 const medios = ['El País', 'National Geographic', 'France 24', 'Altaïr Magazine', 'Revista Haz', 'Revista Late', 'Ballena Blanca', 'Mundo Negro'];
 
-// Slideshow del hero — 4 fotos seleccionadas por Rocío, en rotación automática
+// Fotos del hero — 4 fotos seleccionadas por Rocío.
+// Dic. 2026: se muestra solo la de Rocío trabajando en el cuaderno. Las demás quedan
+// ocultas (oculta: true), no borradas: para recuperarlas basta con quitar esa marca,
+// y si vuelve a haber más de una visible, el carrusel funciona como antes.
 // El "caption" es un placeholder de momento; a futuro se sustituye por ubicación · año de cada foto
-const heroSlides = [
+const todasLasFotosHero = [
   { imagen: '/images/hero/realidades-invisibles.webp', caption: 'Lorem ipsum · 2024' },
-  { imagen: '/images/hero/paseo-maritimo.webp', caption: 'Lorem ipsum · 2016' },
-  { imagen: '/images/hero/agaves-cabo-gata.webp', caption: 'Lorem ipsum · 2022' },
-  { imagen: '/images/hero/entrevista-campo.webp', caption: 'Malawi · 2020' },
+  { imagen: '/images/hero/paseo-maritimo.webp', caption: 'Lorem ipsum · 2016', oculta: true },
+  { imagen: '/images/hero/agaves-cabo-gata.webp', caption: 'Lorem ipsum · 2022', oculta: true },
+  { imagen: '/images/hero/entrevista-campo.webp', caption: 'Malawi · 2020', oculta: true },
 ];
+const heroSlides = todasLasFotosHero.filter((f) => !f.oculta);
 
 const capsulaHero = [
   { label: '2020', valor: 'Premio Ciudad de Alcalá' },
   { label: '2017', valor: 'Premio Manos Unidas' },
+  // Mismo texto que en «Sobre mí» › Reconocimientos
+  { label: '2023–2025', valor: 'Journalismfund Europe · 2 investigaciones financiadas' },
 ];
 ---
 
 <Layout
   title="Periodista freelance · Comunicación digital"
+  fullTitle="Rocío Periago · Periodista: desarrollo, migraciones y medio ambiente"
   description="Rocío Periago — Periodista freelance especializada en medio ambiente, migración y justicia social. Comunicación digital para ONGs y empresas con valores."
   transparentHero
 >
   <!-- HERO -->
-  <section id="hero" class="relative overflow-hidden h-screen flex flex-col">
+  <section id="hero" class="relative overflow-hidden min-h-screen flex flex-col">
     <div id="hero-bg" class="absolute inset-x-0 -top-32 -bottom-32 will-change-transform bg-sea">
       {heroSlides.map((slide, i) => (
         <div
-          class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity ease-in-out"
+          class="hero-slide absolute inset-0 bg-cover bg-[position:72%_50%] md:bg-center transition-opacity ease-in-out"
           style={`background-image:url('${slide.imagen}'); opacity:${i === 0 ? 1 : 0}; transition-duration:1800ms;`}
           data-index={i}
           data-caption={slide.caption}
         ></div>
       ))}
     </div>
-    <div class="absolute inset-0 bg-gradient-to-b from-sea/15 via-sea/40 to-sea pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-sea/45 via-sea/65 md:from-sea/15 md:via-sea/40 to-sea pointer-events-none"></div>
 
-    <div class="max-w-content mx-auto px-6 md:px-8 pt-10 pb-16 relative z-10 mt-auto w-full">
+    <div class="max-w-content mx-auto px-6 md:px-8 pt-28 pb-14 md:pb-16 relative z-10 mt-auto w-full">
       <p class="dateline mb-6">Periodismo · Storytelling</p>
       <h1 class="font-sans font-extrabold text-[3rem] md:text-[4.2rem] leading-[0.98] tracking-tight mb-6">
         Rocío <span class="text-ochre-light">Periago</span>
@@ -51,31 +58,30 @@ const capsulaHero = [
       </p>
 
       <div class="flex gap-6 md:gap-8 flex-wrap mb-8">
-        <span class="font-mono text-xs uppercase tracking-wide text-ochre-light flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ochre-light inline-block"></span>+10 años en el tercer sector</span>
-        <span class="font-mono text-xs uppercase tracking-wide text-ochre-light flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ochre-light inline-block"></span>Proyectos transfronterizos</span>
+        <span class="font-mono text-[.8rem] text-ochre-light flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ochre-light inline-block"></span>+10 años en el tercer sector</span>
+        <span class="font-mono text-[.8rem] text-ochre-light flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ochre-light inline-block"></span>Proyectos transfronterizos</span>
       </div>
 
       <!-- CÁPSULA DE CRISTAL — 2 bloques (premios) -->
       <div class="inline-flex flex-col sm:flex-row items-stretch bg-cream/10 backdrop-blur-md border border-cream/20 rounded-2xl sm:rounded-full p-1.5">
         {capsulaHero.map((item, i) => (
           <div class:list={['px-5 py-3 flex flex-col gap-0.5 justify-center', i < capsulaHero.length - 1 && 'border-b sm:border-b-0 sm:border-r border-cream/15']}>
-            <span class="font-mono text-[.62rem] uppercase tracking-wide text-ochre-light">{item.label}</span>
-            <span class="text-sm text-cream font-medium whitespace-nowrap">{item.valor}</span>
+            <span class="font-mono text-[.7rem] text-ochre-light">{item.label}</span>
+            <span class="text-sm text-cream font-medium sm:whitespace-nowrap">{item.valor}</span>
           </div>
         ))}
       </div>
+
+      <!-- DÓNDE HA PUBLICADO (antes, en gris pequeño al final del bloque 1) -->
+      <div class="mt-7">
+        <p class="dateline mb-2">He publicado en</p>
+        <ul class="flex flex-wrap gap-x-5 gap-y-1 list-none max-w-3xl">
+          {medios.map((m) => <li class="font-sans font-extrabold text-base md:text-lg tracking-tight text-cream">{m}</li>)}
+        </ul>
+      </div>
     </div>
 
-    <!-- INDICADOR DE SCROLL -->
-    <a
-      href="#bloque-1"
-      aria-label="Bajar al siguiente bloque"
-      class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 w-11 h-11 rounded-full border border-cream/25 hidden md:flex items-center justify-center text-cream/70 hover:text-cream hover:border-cream/50 transition-colors animate-bounce-slow"
-    >
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M8 2v11M3 9l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </a>
+    <!-- INDICADOR DE SCROLL (retirado dic. 2026: animación en bucle) -->
   </section>
 
   <!-- BLOQUE 1 · Para editores y medios -->
@@ -123,7 +129,7 @@ const capsulaHero = [
               <span class="font-sans font-extrabold text-white text-lg sm:text-sm md:text-base leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,.6)]">
                 {t.titulo}
               </span>
-              <span class="mt-2 font-mono text-[.7rem] sm:text-[.6rem] uppercase tracking-wide text-cream/80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 delay-75">
+              <span class="mt-2 font-mono text-[.72rem] text-cream/90">
                 {t.medio} · {t.año}
               </span>
             </div>
@@ -131,13 +137,6 @@ const capsulaHero = [
         ))}
       </div>
 
-      <!-- BARRA DE PRENSA -->
-      <div class="mt-12 pt-8 border-t border-cream/10 flex flex-col md:flex-row md:items-center gap-3 md:gap-8">
-        <span class="kicker text-cream/40 flex-shrink-0">He publicado en</span>
-        <div class="flex flex-wrap gap-x-6 gap-y-2">
-          {medios.map((m) => <span class="text-sm text-cream/60">{m}</span>)}
-        </div>
-      </div>
     </div>
   </section>
 
@@ -167,6 +166,17 @@ const capsulaHero = [
   </section>
 
   <ProyectosPropios />
+
+  <!-- CIERRE · misma banda que en «Sobre mí» -->
+  <section class="max-w-content mx-auto px-6 md:px-8 py-20 md:py-24">
+    <div class="bg-sea-2 rounded-md p-10 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <h2 class="font-sans font-extrabold text-2xl md:text-3xl mb-2">¿Trabajamos juntos?</h2>
+        <p class="text-cream/65">Ya sea un encargo editorial o un proyecto de comunicación.</p>
+      </div>
+      <a href="/contacto/" class="btn-ochre flex-shrink-0">Contactar</a>
+    </div>
+  </section>
 </Layout>
 
 <style>
