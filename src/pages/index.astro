@@ -58,19 +58,19 @@ const capsulaHero = [
       </p>
 
       <div class="flex gap-6 md:gap-8 flex-wrap mb-8">
-        <span class="font-mono text-[.8rem] text-ochre-light flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ochre-light inline-block"></span>+10 años en el tercer sector</span>
-        <span class="font-mono text-[.8rem] text-ochre-light flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ochre-light inline-block"></span>Proyectos transfronterizos</span>
+        <span class="text-sm font-medium text-ochre-light flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ochre-light inline-block"></span>+10 años en el tercer sector</span>
+        <span class="text-sm font-medium text-ochre-light flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ochre-light inline-block"></span>Proyectos transfronterizos</span>
       </div>
 
-      <!-- CÁPSULA DE CRISTAL — 2 bloques (premios) -->
-      <div class="inline-flex flex-col sm:flex-row items-stretch bg-cream/10 backdrop-blur-md border border-cream/20 rounded-2xl sm:rounded-full p-1.5">
+      <!-- RECONOCIMIENTOS — fila limpia con separadores finos (antes, cápsula de cristal) -->
+      <ul class="flex flex-col sm:flex-row sm:flex-wrap gap-y-3 list-none border-t border-cream/20 pt-4 max-w-4xl">
         {capsulaHero.map((item, i) => (
-          <div class:list={['px-5 py-3 flex flex-col gap-0.5 justify-center', i < capsulaHero.length - 1 && 'border-b sm:border-b-0 sm:border-r border-cream/15']}>
-            <span class="font-mono text-[.7rem] text-ochre-light">{item.label}</span>
-            <span class="text-sm text-cream font-medium sm:whitespace-nowrap">{item.valor}</span>
-          </div>
+          <li class:list={['flex flex-col gap-0.5 sm:pr-6', i > 0 && 'sm:pl-6 sm:border-l sm:border-cream/20']}>
+            <span class="font-mono text-[.72rem] text-ochre-light">{item.label}</span>
+            <span class="text-[.95rem] text-cream font-medium">{item.valor}</span>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <!-- DÓNDE HA PUBLICADO (antes, en gris pequeño al final del bloque 1) -->
       <div class="mt-7">
@@ -87,7 +87,6 @@ const capsulaHero = [
   <!-- BLOQUE 1 · Para editores y medios -->
   <section id="bloque-1" class="border-t-2 border-ochre/40 bg-ochre/[0.025] scroll-mt-20">
     <div class="max-w-content mx-auto px-6 md:px-8 py-16">
-      <p class="eyebrow-ochre mb-3">Reportajes y artículos</p>
       <h2 class="font-sans font-extrabold text-3xl md:text-4xl mb-4">Para Editores y Medios</h2>
       <p class="text-cream/70 max-w-2xl mb-12">
         Crónicas, reportajes, artículos, entrevistas etc publicados en medios sobre diferentes temáticas,
@@ -102,37 +101,23 @@ const capsulaHero = [
         </a>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <!-- Título y medio debajo de la foto (antes, encima con degradado negro) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
         {trabajosDestacados.map((t) => (
-          <a
-            href={t.url}
-            target="_blank"
-            rel="noopener"
-            class:list={[
-              'group relative aspect-[16/10] sm:aspect-[4/5] rounded-md overflow-hidden block',
-              !t.imagen && 'bg-[repeating-linear-gradient(135deg,theme(colors.sea.3)_0px,theme(colors.sea.3)_2px,theme(colors.sea.2)_2px,theme(colors.sea.2)_4px)]',
-            ]}
-          >
-            {t.imagen ? (
-              <img src={t.imagen} alt={t.titulo} class="absolute inset-0 w-full h-full object-cover z-0" loading="lazy" />
-            ) : (
-              <span class="absolute top-3 left-3 font-mono text-[.55rem] uppercase tracking-wide text-cream/20 z-0">Foto pendiente</span>
-            )}
-
-            <div class="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,.9)_0%,rgba(0,0,0,.75)_35%,rgba(0,0,0,.45)_55%,transparent_72%)] sm:bg-[linear-gradient(to_top,rgba(0,0,0,.88)_0%,rgba(0,0,0,.6)_45%,rgba(0,0,0,.05)_75%,transparent_100%)] z-10"></div>
-            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/60 transition-colors duration-300 z-10"></div>
-
-            <div class="absolute inset-0 z-20 flex flex-col justify-end p-4">
-              {t.destacado && (
-                <span class="self-start mb-2 text-[.55rem] font-mono uppercase tracking-wide bg-ochre text-sea px-1.5 py-0.5 rounded-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">{t.destacado}</span>
+          <a href={t.url} target="_blank" rel="noopener" class="group block">
+            <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-sea-2 mb-4">
+              {t.imagen ? (
+                <img src={t.imagen} alt={t.titulo} class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]" loading="lazy" />
+              ) : (
+                <span class="absolute top-3 left-3 font-mono text-[.7rem] text-cream/50">Foto pendiente</span>
               )}
-              <span class="font-sans font-extrabold text-white text-lg sm:text-sm md:text-base leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,.6)]">
-                {t.titulo}
-              </span>
-              <span class="mt-2 font-mono text-[.72rem] text-cream/90">
-                {t.medio} · {t.año}
-              </span>
             </div>
+            <p class="font-mono text-[.75rem] text-cream/70 mb-1.5">
+              {t.destacado && <span class="text-ochre-light">{t.destacado} · </span>}{t.medio} · {t.año}
+            </p>
+            <h4 class="font-sans font-extrabold text-lg leading-snug text-cream group-hover:text-ochre-light transition-colors duration-700 text-balance">
+              {t.titulo}
+            </h4>
           </a>
         ))}
       </div>
@@ -143,7 +128,6 @@ const capsulaHero = [
   <!-- BLOQUE 2 · Para ONGs y empresas con valores -->
   <section class="border-t-2 border-sage/40 bg-sage/[0.025]">
     <div class="max-w-content mx-auto px-6 md:px-8 py-16">
-      <p class="eyebrow-sage mb-3">Storytelling con impacto social</p>
       <h2 class="font-sans font-extrabold text-3xl md:text-4xl mb-4">Para ONGs y Empresas</h2>
       <p class="text-cream/70 max-w-2xl mb-16 md:mb-20">
         Ayudo a ONGs, fundaciones y empresas a comunicar su trabajo con honestidad, precisión y la narrativa que
@@ -152,7 +136,6 @@ const capsulaHero = [
         trabajo en el ámbito social.
       </p>
 
-      <p class="eyebrow-sage mb-3">Colaboraciones · Organizaciones</p>
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14 md:mb-16">
         <h3 class="font-sans font-extrabold text-2xl md:text-3xl">Organizaciones que han confiado en mi trabajo</h3>
         <a href="/servicios/" class="inline-flex items-center gap-2 text-sm text-ochre hover:text-ochre-light transition-colors flex-shrink-0">

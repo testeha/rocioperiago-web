@@ -2,6 +2,7 @@
 @import '@fontsource-variable/newsreader/opsz.css';
 @import '@fontsource-variable/newsreader/opsz-italic.css';
 @import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/500.css';
 
@@ -75,6 +76,14 @@ textarea:focus-visible {
 
 .eyebrow-sage {
   @apply kicker text-sage;
+}
+
+/* Titulares en Schibsted Grotesk (dic. 2026): grotesca de origen periodístico, la misma
+   familia que Sóplale Beche. Inter queda para el texto corrido. */
+h1, h2, h3, h4,
+.font-sans.font-extrabold {
+  font-family: 'Schibsted Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 .btn-ochre {
