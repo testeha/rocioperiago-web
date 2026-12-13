@@ -143,7 +143,7 @@ export const proyectosCliente: ProyectoCliente[] = [
     año: '2026',
     ubicacion: 'Madrid',
     tags: ['Campaña', 'Landing', 'Contenidos'],
-    imagenPortada: '',
+    imagenPortada: '/images/servicios/abre-puertas/landing-abre-puertas.webp',
     resumenCard:
       'Campaña de Achalay con IE University: coordinación entre ambas entidades, landing de la campaña y contenidos para la web.',
     subtitulo:
@@ -170,7 +170,6 @@ export const proyectosCliente: ProyectoCliente[] = [
       etiqueta: 'Con',
       agradecimientosA: [{ nombre: 'Achalay', logo: '/images/logos/achalay.png' }],
     },
-    pendiente: true, // falta la imagen de portada (Francisco la envía)
   },
   {
     slug: 'agencia-bis',

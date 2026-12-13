@@ -99,7 +99,7 @@ const otrosProyectos = proyectosCliente.filter((p) => p.slug !== proyecto.slug &
               <p class="text-sm text-sage mb-4">Proyecto para</p>
               <div class="flex items-center">
                 {proyecto.agradecimientos.proyectoPara.logo ? (
-                  <img src={proyecto.agradecimientos.proyectoPara.logo} alt={proyecto.agradecimientos.proyectoPara.nombre} class="h-12 object-contain" />
+                  <img src={proyecto.agradecimientos.proyectoPara.logo} alt={proyecto.agradecimientos.proyectoPara.nombre} class="h-12 object-contain brightness-0 invert opacity-80" />
                 ) : (
                   <span class="font-sans font-extrabold text-lg text-cream/85">{proyecto.agradecimientos.proyectoPara.nombre}</span>
                 )}
@@ -110,7 +110,7 @@ const otrosProyectos = proyectosCliente.filter((p) => p.slug !== proyecto.slug &
               <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
                 {proyecto.agradecimientos.agradecimientosA.map((ent) => (
                   ent.logo ? (
-                    <img src={ent.logo} alt={ent.nombre} class="h-10 object-contain" />
+                    <img src={ent.logo} alt={ent.nombre} class="h-10 object-contain brightness-0 invert opacity-80" />
                   ) : (
                     <span class="font-sans font-semibold text-cream/70">{ent.nombre}</span>
                   )
