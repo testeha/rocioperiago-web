@@ -181,7 +181,7 @@ export const proyectosCliente: ProyectoCliente[] = [
     año: 'Desde 2026',
     ubicacion: 'Alcobendas, Madrid',
     tags: ['Web', 'Contenidos', 'SEO'],
-    imagenPortada: '',
+    imagenPortada: '/images/servicios/avant/blog-avant.webp',
     resumenCard:
       'Nueva web, estrategia de contenidos y SEO para un Centro Especial de Empleo que crea empleo estable para personas con discapacidad.',
     subtitulo:
@@ -205,7 +205,6 @@ export const proyectosCliente: ProyectoCliente[] = [
     resultado:
       'Una web propia, avantsocial.es, con servicios, integración social, bolsa de empleo y una calculadora de la cuota del 2 %, y un blog con publicaciones periódicas.',
     cta: { texto: 'Visitar avantsocial.es', url: 'https://avantsocial.es/' },
-    pendiente: true, // falta la imagen de portada (Francisco la envía)
   },
   {
     slug: 'agencia-bis',
