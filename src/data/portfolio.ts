@@ -45,6 +45,8 @@ export interface ProyectoCliente {
   pendiente?: boolean; // true = ficha con contenido de ejemplo, a la espera de los datos reales (lleva noindex y no sale en el sitemap)
   // Vídeos del proyecto: tarjetas que enlazan a YouTube (sin incrustar, así no se cargan cookies de terceros)
   videos?: { titulo: string; tipo: string; duracion: string; url: string; imagen: string; pos?: string }[];
+  videosTitulo?: string; // título del bloque de piezas (por defecto «Los vídeos»)
+  videosNota?: string; // nota bajo las piezas (por defecto «Los vídeos se abren en YouTube.»)
 }
 
 export const proyectosCliente: ProyectoCliente[] = [
@@ -170,6 +172,44 @@ export const proyectosCliente: ProyectoCliente[] = [
       etiqueta: 'Con',
       agradecimientosA: [{ nombre: 'Achalay', logo: '/images/logos/achalay.png' }],
     },
+  },
+  {
+    // Material: orm.es/programas/tag/rocio-periago y datos de Francisco (dic. 2026). Fotos propias de Rocío (archivo de Sóplale Beche).
+    slug: 'trashumantes',
+    categoria: 'podcast',
+    categoriaLabel: 'Radio',
+    titulo: 'Trashumantes',
+    cliente: 'Onda Regional de Murcia',
+    año: '2026',
+    ubicacion: 'Murcia',
+    tags: ['Radio', 'Viajes', 'Fotografía'],
+    imagenPortada: '/images/servicios/trashumantes/recife-atardecer.webp',
+    resumenCard:
+      'Sección de viajes y relatos en Tarde Abierta, de Onda Regional de Murcia: cada entrega recorre un destino a partir de una fotografía y un dicho.',
+    subtitulo:
+      'Una sección de viajes y relatos en Tarde Abierta, de Onda Regional de Murcia. Cada entrega recorre un destino a partir de una fotografía, un dicho popular y curiosidades culturales.',
+    cuerpoTitulo: 'Viajar a partir de una fotografía',
+    cuerpoParrafos: [
+      'Desde septiembre de 2026 colaboro en Tarde Abierta, el programa de tarde de Onda Regional de Murcia, con Trashumantes, una sección de viajes y relatos.',
+      'Cada entrega parte de una fotografía y un dicho para recorrer un lugar: Recife y el nordeste de Brasil, los parques y jardines de las ciudades, Cerdeña y el catalán medieval de L\'Alguer, o el antiguo tren nocturno entre Madrid y Lisboa, con parada en Coímbra.',
+      'No es mi primera vez en la emisora: en 2020 hablé en La Contraportada de la biblioteca de las mujeres de Estambul.',
+    ],
+    elProyecto: 'Sección de viajes y relatos dentro de Tarde Abierta, en Onda Regional de Murcia.',
+    miTrabajo: [
+      'Idea y guion de cada entrega',
+      'Fotografías propias como punto de partida',
+      'Participación en antena en Tarde Abierta',
+    ],
+    resultado:
+      'Cinco entregas desde septiembre de 2026 (Brasil, De dinosaurios y cigüeñas, Parques, Cerdeña y Portugal), disponibles en el archivo de la emisora.',
+    cta: { texto: 'Escuchar en Onda Regional', url: 'https://www.orm.es/programas/tag/rocio-periago/' },
+    videosTitulo: 'Algunas entregas',
+    videosNota: 'Los audios se abren en la web de Onda Regional de Murcia. Las fotos son de Rocío.',
+    videos: [
+      { tipo: 'Portugal', titulo: 'La Baixa y Harry Potter', duracion: '3 dic 2026', url: 'https://www.orm.es/programas/tarde-abierta/trashumancias-portugal-la-baixa-y-harry-potter/', imagen: '/images/servicios/trashumantes/coimbra-trenes.webp' },
+      { tipo: 'Italia', titulo: 'Cerdeña', duracion: '19 nov 2026', url: 'https://www.orm.es/programas/tarde-abierta/transumantes-con-rocio-periago/', imagen: '/images/servicios/trashumantes/cerdena.webp' },
+      { tipo: 'Brasil', titulo: 'Recife y el nordeste', duracion: '24 sep 2026', url: 'https://www.orm.es/programas/tarde-abierta/trashumantes-brasil/', imagen: '/images/servicios/trashumantes/recife.webp' },
+    ],
   },
   {
     slug: 'agencia-bis',

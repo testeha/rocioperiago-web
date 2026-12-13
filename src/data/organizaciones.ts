@@ -31,5 +31,5 @@ export const organizaciones: Organizacion[] = [
   { nombre: '50 en camino', logo: '/images/logos/50-en-camino.png', alto: 72, ficha: '/servicios/50-en-camino/' },
   { nombre: 'Hope Emeka', logo: '/images/logos/hope-emeka.png', ancho: 164 },
   { nombre: 'JJR Safe Trading', logo: '/images/logos/jjr-safe-trading.png', alto: 76 },
-  { nombre: 'Onda Regional', logo: '/images/logos/onda-regional.png', ancho: 150, portada: true },
+  { nombre: 'Onda Regional', logo: '/images/logos/onda-regional.png', ancho: 150, portada: true, ficha: '/servicios/trashumantes/' },
 ];

@@ -74,7 +74,7 @@ const otrosProyectos = proyectosCliente.filter((p) => p.slug !== proyecto.slug &
 
         {proyecto.videos && proyecto.videos.length > 0 && (
           <div class="mb-12">
-            <h3 class="font-sans font-extrabold text-xl mb-5">Los vídeos</h3>
+            <h3 class="font-sans font-extrabold text-xl mb-5">{proyecto.videosTitulo ?? 'Los vídeos'}</h3>
             <ul class="list-none grid sm:grid-cols-2 gap-x-5 gap-y-8">
               {proyecto.videos.map((v, i) => (
                 <li class:list={[i === 0 && 'sm:col-span-2']}>
@@ -89,7 +89,7 @@ const otrosProyectos = proyectosCliente.filter((p) => p.slug !== proyecto.slug &
                 </li>
               ))}
             </ul>
-            <p class="text-xs text-cream/60 mt-6">Los vídeos se abren en YouTube.</p>
+            <p class="text-xs text-cream/60 mt-6">{proyecto.videosNota ?? 'Los vídeos se abren en YouTube.'}</p>
           </div>
         )}
 
