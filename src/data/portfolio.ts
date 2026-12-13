@@ -172,6 +172,42 @@ export const proyectosCliente: ProyectoCliente[] = [
     },
   },
   {
+    // Material: avantsocial.es y datos de Francisco (dic. 2026)
+    slug: 'avant-integracion-social',
+    categoria: 'estrategia',
+    categoriaLabel: 'Web, contenidos y SEO',
+    titulo: 'AVANT Integración Social',
+    cliente: 'AVANT Integración Social',
+    año: 'Desde 2026',
+    ubicacion: 'Alcobendas, Madrid',
+    tags: ['Web', 'Contenidos', 'SEO'],
+    imagenPortada: '',
+    resumenCard:
+      'Nueva web, estrategia de contenidos y SEO para un Centro Especial de Empleo que crea empleo estable para personas con discapacidad.',
+    subtitulo:
+      'Nueva web, estrategia de contenidos y posicionamiento para un Centro Especial de Empleo de Alcobendas que crea empleo estable y adaptado para personas con discapacidad.',
+    cuerpoTitulo: 'La inclusión laboral, contada con rigor',
+    cuerpoParrafos: [
+      'AVANT Integración Social es un Centro Especial de Empleo acreditado por la Comunidad de Madrid. Presta servicios integrales para edificios y comunidades (recepción, conserjería, limpieza y mantenimiento) con plantillas formadas por personas con discapacidad.',
+      'Desde 2026, en Testeha Estudio diseñamos y desarrollamos su nueva web y nos ocupamos de sus contenidos: artículos sobre la inclusión laboral de personas con discapacidad, herramientas como la calculadora de la cuota de reserva del 2 % y las noticias de la entidad.',
+      'El trabajo continúa cada mes con SEO, analítica web y nuevas publicaciones.',
+    ],
+    elProyecto:
+      'Diseño y desarrollo de la nueva web de AVANT Integración Social, estrategia de contenidos y posicionamiento orgánico continuado.',
+    miTrabajo: [
+      'Arquitectura de la información y redacción de los contenidos de la web',
+      'Estrategia de contenidos y publicación periódica en el blog sobre inclusión laboral de personas con discapacidad',
+      'SEO on-page: palabras clave, metadatos, encabezados y enlazado interno',
+      'Posicionamiento orgánico (SEO) y seguimiento de resultados',
+      'Analítica web: medición, informes y propuestas de mejora',
+      'Diseño y desarrollo web, con Testeha Estudio',
+    ],
+    resultado:
+      'Una web propia, avantsocial.es, con servicios, integración social, bolsa de empleo y una calculadora de la cuota del 2 %, y un blog con publicaciones periódicas.',
+    cta: { texto: 'Visitar avantsocial.es', url: 'https://avantsocial.es/' },
+    pendiente: true, // falta la imagen de portada (Francisco la envía)
+  },
+  {
     slug: 'agencia-bis',
     categoria: 'estrategia',
     categoriaLabel: 'Estrategia y contenidos',

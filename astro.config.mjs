@@ -17,7 +17,7 @@ export default defineConfig({
       // Las páginas legales llevan noindex y tampoco van al sitemap.
       filter: (page) => {
         const path = new URL(page).pathname;
-        return !/^\/servicios\/(agencia-bis|juntos-cambiamos-el-mundo)\/?$/.test(path) && !/^\/(aviso-legal|politica-privacidad|politica-cookies)\/?$/.test(path);
+        return !/^\/servicios\/(agencia-bis|juntos-cambiamos-el-mundo|avant-integracion-social)\/?$/.test(path) && !/^\/(aviso-legal|politica-privacidad|politica-cookies)\/?$/.test(path);
       },
     }),
   ],

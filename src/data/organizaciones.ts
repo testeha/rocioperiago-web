@@ -23,7 +23,7 @@ export const organizaciones: Organizacion[] = [
 
   { nombre: "Sant'Egidio", logo: '/images/logos/sant-egidio.png', alto: 88, portada: true },
   { nombre: 'Asociación Síndrome de Malan España', logo: '/images/logos/malan.png', alto: 62, portada: true },
-  { nombre: 'Avant Integración Social', logo: '/images/logos/avant.svg', alto: 76 },
+  { nombre: 'Avant Integración Social', logo: '/images/logos/avant.svg', alto: 76, ficha: '/servicios/avant-integracion-social/' },
   { nombre: 'EcoMurcia', logo: '/images/logos/ecomurcia.png', alto: 80 },
   { nombre: 'Fundación Ángel Linares', logo: '/images/logos/fundacion-angel-linares.png', alto: 70 },
 
