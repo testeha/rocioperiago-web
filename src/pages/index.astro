@@ -19,6 +19,21 @@ const todasLasFotosHero = [
 ];
 const heroSlides = todasLasFotosHero.filter((f) => !f.oculta);
 
+const puertas = [
+  { para: 'Para editores y medios', texto: 'Reportajes e investigaciones', href: '/trabajos/' },
+  { para: 'Para ONGs y empresas', texto: 'Comunicación con impacto social', href: '/servicios/' },
+];
+
+const cifrasInvestigacion = [
+  { cifra: '2', texto: 'investigaciones financiadas' },
+  { cifra: '35.100 €', texto: 'de financiación europea' },
+  { cifra: '4', texto: 'países: Colombia, Alemania, España, Italia' },
+];
+const investigacionesPortada = [
+  { titulo: 'El polvillo que contamina el mundo: la ruta del carbón Colombia–Alemania', meta: 'Público, Espacio Angular, Brecha, Revista Late · 2023–2024', url: 'https://espacioangular.org/el-polvillo-que-contamina-el-mundo-asi-es-el-eje-del-carbon-entre-colombia-y-alemania/' },
+  { titulo: 'The not-so-sunny side of sunscreen', meta: 'Revista Late, France 24, Revolve, Inside Story · 2024–2025', url: 'https://revolve.media/features/impact-sunscreen-environment-pollution' },
+];
+
 const capsulaHero = [
   { label: '2020', valor: 'Premio Ciudad de Alcalá' },
   { label: '2017', valor: 'Premio Manos Unidas' },
@@ -56,6 +71,20 @@ const capsulaHero = [
         Escribo sobre personas, lugares, viajes o historias que tienen un impacto social.
         También ayudo a organizaciones sociales a comunicar su trabajo con las palabras y narrativa que mejor se ajustan a ellas.
       </p>
+
+      <!-- DOS PUERTAS (muestra dic. 2026): cada público ve su camino sin hacer scroll.
+           Títulos = los de los bloques de la portada; la segunda línea es provisional, pendiente de Rocío. -->
+      <nav aria-label="Elige tu camino" class="grid sm:grid-cols-2 gap-3 max-w-3xl mb-8">
+        {puertas.map((p) => (
+          <a href={p.href} class="group flex items-center justify-between gap-4 rounded-md border border-cream/25 bg-sea/60 px-5 py-4 transition-colors duration-700 hover:border-ochre-light/70">
+            <span class="flex flex-col gap-0.5">
+              <span class="text-sm font-medium text-ochre-light">{p.para}</span>
+              <span class="font-semibold text-cream">{p.texto}</span>
+            </span>
+            <span aria-hidden="true" class="text-cream/60 transition-transform duration-700 group-hover:translate-x-1">→</span>
+          </a>
+        ))}
+      </nav>
 
       <div class="flex gap-6 md:gap-8 flex-wrap mb-8">
         <span class="text-sm font-medium text-ochre-light flex items-center gap-2"><span class="w-[5px] h-[5px] rounded-full bg-ochre-light inline-block"></span>+10 años en el tercer sector</span>
@@ -120,6 +149,36 @@ const capsulaHero = [
             </h4>
           </a>
         ))}
+      </div>
+
+      <!-- INVESTIGACIÓN CON CIFRAS (muestra dic. 2026). Datos de «Sobre mí» › Reconocimientos y de /investigaciones/ -->
+      <div class="mt-16 rounded-xl bg-sea-2 border border-cream/10 p-8 md:p-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <p class="font-mono text-[.75rem] text-ochre-light mb-3">Journalismfund Europe · 2023–2025</p>
+            <h3 class="font-sans font-extrabold text-2xl md:text-3xl max-w-[22ch]">Periodismo de investigación transfronterizo</h3>
+          </div>
+          <a href="/investigaciones/" class="btn-outline flex-shrink-0">Ver investigaciones</a>
+        </div>
+        <dl class="grid grid-cols-1 sm:grid-cols-3 gap-5 border-t border-cream/15 pt-6 mb-8">
+          {cifrasInvestigacion.map((c) => (
+            <div>
+              <dt class="sr-only">{c.texto}</dt>
+              <dd class="font-sans font-extrabold text-3xl md:text-5xl tracking-tight text-cream">{c.cifra}</dd>
+              <dd class="text-sm text-cream/70 mt-1">{c.texto}</dd>
+            </div>
+          ))}
+        </dl>
+        <ul class="list-none grid md:grid-cols-2 gap-4">
+          {investigacionesPortada.map((inv) => (
+            <li>
+              <a href={inv.url} target="_blank" rel="noopener" class="block border-l-2 border-ochre-light/60 pl-4 hover:text-ochre-light transition-colors duration-700">
+                <span class="block font-semibold leading-snug">{inv.titulo}</span>
+                <span class="block font-mono text-[.72rem] text-cream/60 mt-1">{inv.meta}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
     </div>
