@@ -2,11 +2,13 @@
 const links = [
   { href: '/', label: 'Inicio' },
   { href: '/servicios/', label: 'ONGs y empresas' },
+  { href: '/proyectos-europeos/', label: 'Proyectos europeos' },
   { href: '/sobre-mi/', label: 'Sobre mí' },
 ];
 const submenuEditores = [
   { href: '/trabajos/', label: 'Reportajes y artículos' },
   { href: '/investigaciones/', label: 'Periodismo de investigación' },
+  { href: '/mar-menor/', label: 'Mar Menor' },
 ];
 const currentPath = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? currentPath === '/' : currentPath.startsWith(href));
@@ -14,10 +16,10 @@ const editoresActivo = submenuEditores.some((l) => isActive(l.href));
 ---
 
 <nav id="site-nav" class="fixed top-0 inset-x-0 z-50 transition-colors duration-300">
-  <div class="max-w-content mx-auto px-6 md:px-8 h-[76px] flex justify-between md:grid md:grid-cols-[1fr_auto_1fr] items-center">
+  <div class="max-w-content mx-auto px-6 md:px-8 h-[76px] flex justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] items-center">
     <a href="/" class="font-sans font-extrabold text-lg tracking-tight text-cream justify-self-start whitespace-nowrap">Rocío Periago</a>
 
-    <ul class="hidden md:flex gap-1 list-none justify-self-center items-center">
+    <ul class="hidden lg:flex gap-1 list-none justify-self-center items-center">
       <li>
         <a
           href={links[0].href}
@@ -83,10 +85,10 @@ const editoresActivo = submenuEditores.some((l) => isActive(l.href));
     <div class="justify-self-end flex items-center gap-3">
       <!-- Selector de idiomas: oculto por ahora, se activará más adelante -->
       <!-- <div class="hidden md:block font-mono text-xs tracking-wide text-cream/50 border border-cream/20 rounded-full px-3 py-1.5">ES · EN · IT</div> -->
-      <a href="/contacto/" class="max-md:!hidden btn-ochre !rounded-full !py-2.5 !px-5 text-sm">Contactar</a>
+      <a href="/contacto/" class="max-lg:!hidden btn-ochre !rounded-full !py-2.5 !px-5 text-sm">Contactar</a>
       <button
         id="menu-toggle"
-        class="md:hidden font-mono text-sm text-cream/80 px-3 py-3 -mr-3"
+        class="lg:hidden font-mono text-sm text-cream/80 px-3 py-3 -mr-3"
         aria-label="Abrir menú"
         aria-expanded="false"
       >
@@ -95,7 +97,7 @@ const editoresActivo = submenuEditores.some((l) => isActive(l.href));
     </div>
   </div>
 
-  <div id="mobile-menu" class="hidden md:hidden border-t border-cream/10 bg-sea">
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-cream/10 bg-sea">
     <ul class="flex flex-col px-6 py-4 gap-4 list-none">
       <li><a href={links[0].href} class="text-sm text-cream/80">{links[0].label}</a></li>
 

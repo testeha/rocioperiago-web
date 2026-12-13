@@ -22,6 +22,7 @@ const heroSlides = todasLasFotosHero.filter((f) => !f.oculta);
 const puertas = [
   { para: 'Para editores y medios', texto: 'Reportajes e investigaciones', href: '/trabajos/' },
   { para: 'Para ONGs y empresas', texto: 'Comunicación con impacto social', href: '/servicios/' },
+  { para: 'Para proyectos europeos', texto: 'Comunicación y difusión', href: '/proyectos-europeos/' },
 ];
 
 const cifrasInvestigacion = [
@@ -74,7 +75,7 @@ const capsulaHero = [
 
       <!-- DOS PUERTAS (muestra dic. 2026): cada público ve su camino sin hacer scroll.
            Títulos = los de los bloques de la portada; la segunda línea es provisional, pendiente de Rocío. -->
-      <nav aria-label="Elige tu camino" class="grid sm:grid-cols-2 gap-3 max-w-3xl mb-8">
+      <nav aria-label="Elige tu camino" class="grid sm:grid-cols-3 gap-3 max-w-4xl mb-8">
         {puertas.map((p) => (
           <a href={p.href} class="group flex items-center justify-between gap-4 rounded-md border border-cream/25 bg-sea/60 px-5 py-4 transition-colors duration-700 hover:border-ochre-light/70">
             <span class="flex flex-col gap-0.5">
