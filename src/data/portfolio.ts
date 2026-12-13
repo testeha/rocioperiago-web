@@ -44,6 +44,8 @@ export interface ProyectoCliente {
   cita?: { texto: string; autor: string };
   pendiente?: boolean; // true = ficha con contenido de ejemplo, a la espera de los datos reales (lleva noindex y no sale en el sitemap)
   // Vídeos del proyecto: tarjetas que enlazan a YouTube (sin incrustar, así no se cargan cookies de terceros)
+  piezas?: { titulo: string; fecha: string; url: string }[]; // publicaciones reales enlazadas, sin imagen
+  piezasTitulo?: string;
   videos?: { titulo: string; tipo: string; duracion: string; url: string; imagen: string; pos?: string }[];
 }
 
@@ -204,6 +206,12 @@ export const proyectosCliente: ProyectoCliente[] = [
     ],
     resultado:
       'Una web propia, avantsocial.es, con servicios, integración social, bolsa de empleo y una calculadora de la cuota del 2 %, y un blog con publicaciones periódicas.',
+    piezasTitulo: 'Algunas publicaciones',
+    piezas: [
+      { titulo: 'El primer paso hacia la inclusión laboral: Juan Figueroa, en Intereconomía', fecha: 'Diciembre 2026', url: 'https://avantsocial.es/juan-figueroa-intereconomia-inclusion-laboral/' },
+      { titulo: 'El Ayuntamiento de Alcobendas visita AVANT Integración Social para conocer nuestro modelo de inclusión laboral', fecha: 'Julio 2026', url: 'https://avantsocial.es/ayuntamiento-alcobendas-visita-avant-integracion-social/' },
+      { titulo: 'Grupo Fiteni, asociado de AICA, presente en el 50 aniversario de AICA', fecha: 'Junio 2026', url: 'https://avantsocial.es/grupo-fiteni-50-aniversario-aica/' },
+    ],
     cta: { texto: 'Visitar avantsocial.es', url: 'https://avantsocial.es/' },
   },
   {
