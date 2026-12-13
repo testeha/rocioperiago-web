@@ -10,17 +10,19 @@ export interface Organizacion {
   logo?: string;
   ancho?: number;
   alto?: number;
+  portada?: boolean; // dic. 2026: la portada muestra solo una fila con estas; Servicios, todas
+  ficha?: string; // enlace a la ficha del caso, si existe
 }
 
 export const organizaciones: Organizacion[] = [
-  { nombre: 'Ayuntamiento de Lorca', logo: '/images/logos/ayuntamiento-lorca.png', alto: 76 },
-  { nombre: 'Achalay', logo: '/images/logos/achalay.png', ancho: 150, alto: 76 },
-  { nombre: 'IE University', logo: '/images/logos/ie-university.svg', alto: 72 },
+  { nombre: 'Ayuntamiento de Lorca', logo: '/images/logos/ayuntamiento-lorca.png', alto: 76, portada: true },
+  { nombre: 'Achalay', logo: '/images/logos/achalay.png', ancho: 150, alto: 76, portada: true, ficha: '/servicios/abriendo-el-foco/' },
+  { nombre: 'IE University', logo: '/images/logos/ie-university.svg', alto: 72, portada: true },
   { nombre: 'Aplica', logo: '/images/logos/aplica.png', ancho: 130 },
   { nombre: 'Cooperama', logo: '/images/logos/cooperama.png' },
 
-  { nombre: "Sant'Egidio", logo: '/images/logos/sant-egidio.png', alto: 88 },
-  { nombre: 'Asociación Síndrome de Malan España', logo: '/images/logos/malan.png', alto: 62 },
+  { nombre: "Sant'Egidio", logo: '/images/logos/sant-egidio.png', alto: 88, portada: true },
+  { nombre: 'Asociación Síndrome de Malan España', logo: '/images/logos/malan.png', alto: 62, portada: true },
   { nombre: 'Avant Integración Social', logo: '/images/logos/avant.svg', alto: 76 },
   { nombre: 'EcoMurcia', logo: '/images/logos/ecomurcia.png', alto: 80 },
   { nombre: 'Fundación Ángel Linares', logo: '/images/logos/fundacion-angel-linares.png', alto: 70 },
@@ -29,5 +31,5 @@ export const organizaciones: Organizacion[] = [
   { nombre: '50 en camino', logo: '/images/logos/50-en-camino.png', alto: 72 },
   { nombre: 'Hope Emeka', logo: '/images/logos/hope-emeka.png', ancho: 164 },
   { nombre: 'JJR Safe Trading', logo: '/images/logos/jjr-safe-trading.png', alto: 76 },
-  { nombre: 'Onda Regional', logo: '/images/logos/onda-regional.png', ancho: 150 },
+  { nombre: 'Onda Regional', logo: '/images/logos/onda-regional.png', ancho: 150, portada: true },
 ];
