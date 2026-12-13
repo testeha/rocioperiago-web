@@ -13,58 +13,53 @@ const pasos = [
   { nombre: 'Informe', texto: 'Al cerrar, un informe de resultados para saber qué ha funcionado y qué seguir haciendo.' },
 ];
 const caso = proyectosCliente.find((p) => p.slug === 'abriendo-el-foco')!;
+
+// Muestra dic. 2026 · landing para ONG: el producto «Historias de impacto» en tres formatos.
+// Textos provisionales, pendientes de Rocío. Sin precios hasta que ella los fije.
+const formatos = [
+  { nombre: 'Memoria narrativa', texto: 'Tu memoria anual contada con historias reales, datos claros y fotografía documental. Para socios, financiadores y equipo.' },
+  { nombre: 'Serie de reportajes', texto: 'Tres a seis historias de personas y proyectos para tu web, tu newsletter y los medios.' },
+  { nombre: 'Podcast de temporada', texto: 'Formato, guion, entrevistas, edición y difusión, como en Abriendo el Foco para Achalay.' },
+];
 ---
 
 <Layout
   title="Servicios"
-  fullTitle="Comunicación y storytelling para ONGs y empresas · Rocío Periago"
+  fullTitle="Comunicación y storytelling para ONGs y fundaciones · Rocío Periago"
   description="Estrategia de comunicación digital, redacción corporativa y creación de contenidos para ONGs, fundaciones y empresas con valores, desde Testeha Estudio."
 >
-  <section class="max-w-content mx-auto px-6 md:px-8 pt-16 pb-10">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+  <!-- HERO (muestra dic. 2026): mensaje para ONG + retrato -->
+  <section class="max-w-content mx-auto px-6 md:px-8 pt-16 pb-14">
+    <div class="grid md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-10 md:gap-14 items-center">
       <div>
-        <h1 class="font-sans font-extrabold text-4xl md:text-5xl mb-4">Storytelling con impacto social</h1>
-        <p class="text-cream/70 max-w-xl">
-          Ayudo a ONGs, fundaciones y empresas a comunicar su trabajo con honestidad, precisión y la narrativa
-          que mejor se ajusta a sus necesidades. Codirijo Testeha Estudio, la agencia que nació como consecuencia de nuestros proyectos: un equipo multidisciplinar, cercano y con contacto directo con cada cliente.
+        <h1 class="font-sans font-extrabold text-4xl md:text-5xl leading-[1.05] mb-6">Historias que muestran el impacto de tu organización</h1>
+        <p class="text-lg text-cream/80 max-w-xl mb-4">
+          Ayudo a ONGs, fundaciones y empresas con valores a contar su trabajo con honestidad y precisión.
+          Más de diez años en el tercer sector me han enseñado qué necesitan oír tus socios y financiadores.
         </p>
+        <p class="text-cream/65 max-w-xl mb-8">
+          Codirijo Testeha Estudio, la agencia que nació como consecuencia de nuestros proyectos: un equipo multidisciplinar, cercano y con contacto directo con cada cliente.
+        </p>
+        <a href="/contacto/" class="btn-sage">Pedir una propuesta</a>
       </div>
+      <figure class="m-0">
+        <img src="/images/rocio-periago.webp" alt="Rocío Periago" class="w-full aspect-[4/5] object-cover rounded-md" />
+      </figure>
     </div>
   </section>
 
-  <!-- SERVICIOS -->
-  <section class="max-w-content mx-auto px-6 md:px-8 pb-10">
-    <div class="grid md:grid-cols-2 gap-5">
-      {servicios.map((s) => (
-        <div class="rounded-xl p-8 bg-sea-2 border border-cream/10">
-          <h2 class="font-sans font-extrabold text-xl mb-3 text-cream">{s.nombre}</h2>
-          <p class="text-sm mb-5 text-cream/70">{s.descripcion}</p>
-          <ul class="space-y-2 list-none">
-            {s.incluye.map((item) => (
-              <li class="text-sm flex items-start gap-2 text-cream/75">
-                <span class="mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full inline-block bg-ochre-light"></span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- CÓMO TRABAJO (muestra) -->
-  <section class="max-w-content mx-auto px-6 md:px-8 pt-14 pb-10">
-    <h2 class="font-sans font-extrabold text-2xl md:text-3xl mb-10">Cómo trabajo</h2>
-    <ol class="list-none grid md:grid-cols-4 gap-8 md:gap-6 relative">
-      <span aria-hidden="true" class="hidden md:block absolute left-0 right-0 top-[5px] h-px bg-cream/15"></span>
-      {pasos.map((p) => (
-        <li class="relative pl-6 md:pl-0 border-l border-cream/15 md:border-l-0">
-          <span aria-hidden="true" class="absolute -left-[5px] md:left-0 top-[1px] w-[9px] h-[9px] rounded-full bg-ochre-light"></span>
-          <h3 class="font-sans font-extrabold text-lg md:mt-8 mb-2">{p.nombre}</h3>
-          <p class="text-sm text-cream/70 max-w-[32ch]">{p.texto}</p>
+  <!-- HISTORIAS DE IMPACTO: tres formatos -->
+  <section class="max-w-content mx-auto px-6 md:px-8 py-14 border-t border-cream/10">
+    <h2 class="font-sans font-extrabold text-2xl md:text-3xl mb-3">Historias de impacto, en tres formatos</h2>
+    <p class="text-cream/70 max-w-2xl mb-10">Cada formato se puede contratar solo o combinado con los demás, con presupuesto cerrado.</p>
+    <ul class="list-none grid md:grid-cols-3 gap-x-10">
+      {formatos.map((f) => (
+        <li class="border-t border-cream/15 py-6">
+          <h3 class="font-sans font-extrabold text-lg mb-2">{f.nombre}</h3>
+          <p class="text-cream/70">{f.texto}</p>
         </li>
       ))}
-    </ol>
+    </ul>
   </section>
 
   <!-- UN CASO REAL (muestra): datos de la ficha de Abriendo el Foco -->
@@ -100,6 +95,42 @@ const caso = proyectosCliente.find((p) => p.slug === 'abriendo-el-foco')!;
           {caso.cta && <a href={caso.cta.url} target="_blank" rel="noopener" class="btn-outline">{caso.cta.texto}</a>}
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- CÓMO TRABAJO (muestra) -->
+  <section class="max-w-content mx-auto px-6 md:px-8 pt-14 pb-10">
+    <h2 class="font-sans font-extrabold text-2xl md:text-3xl mb-10">Cómo trabajo</h2>
+    <ol class="list-none grid md:grid-cols-4 gap-8 md:gap-6 relative">
+      <span aria-hidden="true" class="hidden md:block absolute left-0 right-0 top-[5px] h-px bg-cream/15"></span>
+      {pasos.map((p) => (
+        <li class="relative pl-6 md:pl-0 border-l border-cream/15 md:border-l-0">
+          <span aria-hidden="true" class="absolute -left-[5px] md:left-0 top-[1px] w-[9px] h-[9px] rounded-full bg-ochre-light"></span>
+          <h3 class="font-sans font-extrabold text-lg md:mt-8 mb-2">{p.nombre}</h3>
+          <p class="text-sm text-cream/70 max-w-[32ch]">{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="max-w-content mx-auto px-6 md:px-8 pt-8 pb-16">
+    <h2 class="font-sans font-extrabold text-2xl md:text-3xl mb-10">Todo lo que hago</h2>
+    <div class="grid md:grid-cols-2 gap-5">
+      {servicios.map((s) => (
+        <div class="rounded-xl p-8 bg-sea-2 border border-cream/10">
+          <h2 class="font-sans font-extrabold text-xl mb-3 text-cream">{s.nombre}</h2>
+          <p class="text-sm mb-5 text-cream/70">{s.descripcion}</p>
+          <ul class="space-y-2 list-none">
+            {s.incluye.map((item) => (
+              <li class="text-sm flex items-start gap-2 text-cream/75">
+                <span class="mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full inline-block bg-ochre-light"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   </section>
 
