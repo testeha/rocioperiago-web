@@ -41,7 +41,9 @@ export interface ProyectoCliente {
   // un bloque de agradecimientos (proyecto para / agradecimientos a), según convenga a cada ficha.
   agradecimientos?: { proyectoPara: EntidadLogo; agradecimientosA: EntidadLogo[] };
   cita?: { texto: string; autor: string };
-  pendiente?: boolean; // true = ficha con contenido de ejemplo, a la espera de los datos reales
+  pendiente?: boolean; // true = ficha con contenido de ejemplo, a la espera de los datos reales (lleva noindex y no sale en el sitemap)
+  // Vídeos del proyecto: tarjetas que enlazan a YouTube (sin incrustar, así no se cargan cookies de terceros)
+  videos?: { titulo: string; tipo: string; duracion: string; url: string; imagen: string; pos?: string }[];
 }
 
 export const proyectosCliente: ProyectoCliente[] = [
@@ -88,6 +90,46 @@ export const proyectosCliente: ProyectoCliente[] = [
       texto: 'Escuchar estas historias me recuerda por qué vale la pena contar lo que otros hacen.',
       autor: 'Rocío Periago',
     },
+  },
+  {
+    // Material de juntoscambiamoselmundo.com (bloque «Ángel Camino. Cincuenta años, cinco vídeos.», dic. 2026)
+    slug: '50-en-camino',
+    categoria: 'podcast',
+    categoriaLabel: 'Vídeo documental',
+    titulo: '50 en camino',
+    cliente: 'Ángel Camino Lamelas',
+    año: '2024',
+    ubicacion: 'Madrid',
+    tags: ['Documental', 'Vídeo', 'Guion'],
+    imagenPortada: '/images/servicios/50-en-camino/bodas-de-oro-28-junio.webp',
+    resumenCard:
+      'Cincuenta años, cinco vídeos: un documental, una pieza corta y las tres celebraciones de las bodas de oro sacerdotales de Ángel Camino Lamelas.',
+    subtitulo:
+      'Cincuenta años, cinco vídeos. En 2024, por sus bodas de oro sacerdotales, contamos en vídeo la vida de Ángel Camino Lamelas.',
+    cuerpoTitulo: 'Vivir al servicio de la comunidad',
+    cuerpoParrafos: [
+      'Ángel Camino Lamelas nació en Santander en 1949. Empezó como seminarista, impulsó los grupos juveniles agustinos Tagaste y Casiciaco, fue párroco de dos iglesias de Madrid y, durante casi una década, vicario de la Archidiócesis de Madrid.',
+      'Para celebrar sus cincuenta años de sacerdocio, contamos su vida en cinco vídeos: un documental, una pieza corta y las tres celebraciones de junio.',
+      'El documental recorre las etapas de su vida contadas por él mismo.',
+    ],
+    elProyecto:
+      'Una web y una serie de vídeos como memoria y homenaje a las etapas de la vida de Ángel Camino Lamelas, con motivo de sus bodas de oro sacerdotales.',
+    miTrabajo: [
+      'Guion y voz del documental',
+      'Producción de los vídeos con Juntos Cambiamos el Mundo',
+      'Grabación de las tres celebraciones de junio',
+      'Web del proyecto, 50encamino.org',
+    ],
+    resultado:
+      'Cinco vídeos publicados, casi dos horas en total, que reúnen la memoria de cincuenta años al servicio de la comunidad.',
+    cta: { texto: 'Ver el documental', url: 'https://www.youtube.com/watch?v=d8iO-0-vNxY' },
+    videos: [
+      { tipo: 'Documental', titulo: 'Vivir al servicio de la comunidad', duracion: '27:58', url: 'https://www.youtube.com/watch?v=d8iO-0-vNxY', imagen: '/images/servicios/50-en-camino/documental.webp', pos: '50% 12%' },
+      { tipo: 'Pieza corta', titulo: '50 años en camino', duracion: '7:20', url: 'https://www.youtube.com/watch?v=qbS-jZCoijo', imagen: '/images/servicios/50-en-camino/50-anos-en-camino.webp', pos: '50% 25%' },
+      { tipo: 'Celebración', titulo: 'Bodas de oro, 21 de junio', duracion: '22:25', url: 'https://www.youtube.com/watch?v=KhUaiU5NYe4', imagen: '/images/servicios/50-en-camino/bodas-de-oro-21-junio.webp', pos: '50% 40%' },
+      { tipo: 'Celebración', titulo: 'Bodas de oro, 28 de junio', duracion: '23:31', url: 'https://www.youtube.com/watch?v=YRNt6UHO7rc', imagen: '/images/servicios/50-en-camino/bodas-de-oro-28-junio.webp', pos: '62% 30%' },
+      { tipo: 'Celebración', titulo: 'Bodas de oro, 29 de junio', duracion: '24:03', url: 'https://www.youtube.com/watch?v=4CMOLw45FeE', imagen: '/images/servicios/50-en-camino/bodas-de-oro-29-junio.webp', pos: '45% 50%' },
+    ],
   },
   {
     slug: 'agencia-bis',

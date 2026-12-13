@@ -12,11 +12,12 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // Las fichas de proyecto (/servicios/<proyecto>) ya no se enlazan desde ninguna página.
+      // Fichas de proyecto: van al sitemap solo las completas. Las pendientes (agencia-bis,
+      // juntos-cambiamos-el-mundo) llevan noindex. Al completar una, quitarla de esta lista.
       // Las páginas legales llevan noindex y tampoco van al sitemap.
       filter: (page) => {
         const path = new URL(page).pathname;
-        return !/\/servicios\/[^/]+\/?$/.test(path) && !/^\/(aviso-legal|politica-privacidad|politica-cookies)\/?$/.test(path);
+        return !/^\/servicios\/(agencia-bis|juntos-cambiamos-el-mundo)\/?$/.test(path) && !/^\/(aviso-legal|politica-privacidad|politica-cookies)\/?$/.test(path);
       },
     }),
   ],
