@@ -36,6 +36,7 @@ export interface ProyectoCliente {
   miTrabajo: string[];
   resultado: string;
   cta?: { texto: string; url: string };
+  enlaceExtra?: { texto: string; url: string }; // segundo enlace discreto (p. ej. el reel de una campaña)
   galeria?: string[];
   // Bloque "comodín" tras los párrafos del cuerpo: o bien una galería de fotos, o bien
   // un bloque de agradecimientos (proyecto para / agradecimientos a), según convenga a cada ficha.
@@ -163,6 +164,7 @@ export const proyectosCliente: ProyectoCliente[] = [
     resultado:
       'Una página propia, achalay.es/abrepuertas, que cuenta el trabajo de Achalay (695 personas beneficiarias, 4 proyectos y más de 100 voluntarios) y lleva a hacerse socio, donar o ayudar.',
     cta: { texto: 'Ver la campaña', url: 'https://achalay.es/abrepuertas/' },
+    enlaceExtra: { texto: 'Ver el reel en Instagram', url: 'https://www.instagram.com/reel/DZ4atb5OHIx/' },
     agradecimientos: {
       proyectoPara: { nombre: 'IE University', logo: '/images/logos/ie-university.svg' },
       etiqueta: 'Con',
