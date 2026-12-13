@@ -115,10 +115,11 @@ export const proyectosCliente: ProyectoCliente[] = [
     elProyecto:
       'Una web y una serie de vídeos como memoria y homenaje a las etapas de la vida de Ángel Camino Lamelas, con motivo de sus bodas de oro sacerdotales.',
     miTrabajo: [
-      'Guion y voz del documental',
-      'Producción de los vídeos con Juntos Cambiamos el Mundo',
+      'Idea, guion y voz del documental y de la pieza corta',
+      'Entrevista a Ángel Camino',
       'Grabación de las tres celebraciones de junio',
-      'Web del proyecto, 50encamino.org',
+      'Producción y edición de los cinco vídeos',
+      'Web del proyecto, 50encamino.org, con Testeha Estudio',
     ],
     resultado:
       'Cinco vídeos publicados, casi dos horas en total, que reúnen la memoria de cincuenta años al servicio de la comunidad.',
