@@ -5,12 +5,15 @@
       <p class="text-cream/70 max-w-md mb-10">Iniciativas que nacen de la curiosidad, la creatividad y las ganas de generar un impacto positivo.</p>
 
       <!-- Dic. 2026: los proyectos se leen como un camino, en orden cronológico, y terminan en Testeha -->
-      <div aria-hidden="true" class="hidden lg:grid grid-cols-4 gap-5 relative mb-5">
-        <span class="absolute left-0 right-0 top-[4px] h-px bg-cream/15"></span>
-        <span class="relative w-[9px] h-[9px] rounded-full bg-ochre-light"></span>
-        <span class="relative w-[9px] h-[9px] rounded-full bg-ochre-light"></span>
-        <span class="relative w-[9px] h-[9px] rounded-full bg-ochre-light"></span>
-        <span class="relative w-[9px] h-[9px] rounded-full bg-ochre-light"></span>
+      <!-- Gesto: al entrar en pantalla, la línea se dibuja de izquierda a derecha (2,4 s) y cada punto
+           se enciende cuando la línea llega a él. Una sola vez. Con movimiento reducido, todo aparece ya dibujado. -->
+      <div aria-hidden="true" id="recorrido" class="recorrido hidden lg:grid grid-cols-4 gap-5 relative mb-5">
+        <span class="absolute left-0 right-0 top-[4px] h-px bg-cream/10"></span>
+        <span class="recorrido-linea absolute left-0 right-0 top-[4px] h-px bg-ochre-light/60 origin-left"></span>
+        <span class="recorrido-punto relative w-[9px] h-[9px] rounded-full" style="--d:0s"></span>
+        <span class="recorrido-punto relative w-[9px] h-[9px] rounded-full" style="--d:.6s"></span>
+        <span class="recorrido-punto relative w-[9px] h-[9px] rounded-full" style="--d:1.2s"></span>
+        <span class="recorrido-punto relative w-[9px] h-[9px] rounded-full" style="--d:1.8s"></span>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <!-- 1. SOPLALEBECHE -->
@@ -117,3 +120,26 @@
       </div>
     </div>
   </section>
+
+<style>
+  .recorrido-linea { transform: scaleX(1); }
+  .recorrido-punto { background: #E3B458; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Estado inicial sin transición, para que no se «desdibuje» al cargar */
+    .recorrido.js .recorrido-linea { transform: scaleX(0); }
+    .recorrido.js .recorrido-punto { background: rgba(247,244,236,.18); }
+    .recorrido.js.visto .recorrido-linea { transform: scaleX(1); transition: transform 2.4s cubic-bezier(.3,.05,.7,.95); }
+    .recorrido.js.visto .recorrido-punto { background: #E3B458; box-shadow: 0 0 0 5px rgba(227,180,88,.12); transition: background-color .9s ease, box-shadow .9s ease; transition-delay: var(--d); }
+  }
+</style>
+
+<script>
+  const r = document.getElementById('recorrido');
+  if (r && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    r.classList.add('js');
+    const io = new IntersectionObserver((entradas) => {
+      if (entradas.some((e) => e.isIntersecting)) { r.classList.add('visto'); io.disconnect(); }
+    }, { threshold: 1, rootMargin: '0px 0px -25% 0px' });
+    io.observe(r);
+  }
+</script>
