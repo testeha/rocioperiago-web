@@ -4,7 +4,7 @@ import ProyectosPropios from '../components/ProyectosPropios.astro';
 import LogosOrganizaciones from '../components/LogosOrganizaciones.astro';
 import { trabajosDestacados } from '../data/trabajos';
 
-const medios = ['El País', 'National Geographic', 'France 24', 'Altaïr Magazine', 'Revista Haz', 'Revista Late', 'Ballena Blanca', 'Mundo Negro'];
+const medios = ['El País', 'National Geographic', 'France 24', 'Altaïr Magazine', 'Revista Haz', 'Revista Late', 'Ballena Blanca', 'Mundo Negro', 'Onda Regional'];
 
 // Fotos del hero — 4 fotos seleccionadas por Rocío.
 // Dic. 2026: se muestra solo la de Rocío trabajando en el cuaderno. Las demás quedan
@@ -133,7 +133,7 @@ const capsulaHero = [
 
       <!-- Título y medio debajo de la foto. Dic. 2026: las piezas de investigación no se repiten aquí: van en el panel de investigación de debajo -->
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
-        {trabajosDestacados.filter((t) => t.destacado !== 'Investigación').map((t) => (
+        {trabajosDestacados.filter((t) => t.destacado !== 'Investigación').slice(0, 3).map((t) => (
           <a href={t.url} target="_blank" rel="noopener" class="group block">
             <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-sea-2 mb-4">
               {t.imagen ? (

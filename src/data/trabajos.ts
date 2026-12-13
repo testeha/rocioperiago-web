@@ -23,6 +23,16 @@ export const temas: Record<Tema, { label: string; color: string }> = {
 
 export const trabajos: Trabajo[] = [
   {
+    // Sección en el programa Tarde Abierta de Onda Regional de Murcia (desde sept. 2026). Foto propia de Rocío (Recife).
+    titulo: 'Trashumantes, una sección de viajes y relatos',
+    medio: 'Onda Regional de Murcia',
+    tema: 'viajes',
+    temaLabel: 'Radio · Viajes',
+    año: '2026',
+    url: 'https://www.orm.es/programas/tag/rocio-periago/',
+    imagen: '/images/trabajos/trashumantes-recife.webp',
+  },
+  {
     titulo: 'La biblioteca de barrio que lleva 20 años construyendo convivencia en Cartagena',
     medio: 'Revista Haz',
     tema: 'migracion',
@@ -311,6 +321,7 @@ export const trabajos: Trabajo[] = [
 
 // Los 6 trabajos destacados en portada, en el orden acordado con Rocío
 const destacadosTitulos = [
+  'Trashumantes, una sección de viajes y relatos',
   'La biblioteca de barrio que lleva 20 años construyendo convivencia en Cartagena',
   'Fin al «de sueldos no se habla»: la transparencia salarial entra en las empresas',
   'Ostras para regenerar el Mar Menor',
