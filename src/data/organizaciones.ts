@@ -17,7 +17,7 @@ export interface Organizacion {
 export const organizaciones: Organizacion[] = [
   { nombre: 'Ayuntamiento de Lorca', logo: '/images/logos/ayuntamiento-lorca.png', alto: 76, portada: true },
   { nombre: 'Achalay', logo: '/images/logos/achalay.png', ancho: 150, alto: 76, portada: true, ficha: '/servicios/abriendo-el-foco/' },
-  { nombre: 'IE University', logo: '/images/logos/ie-university.svg', alto: 72, portada: true },
+  { nombre: 'IE University', logo: '/images/logos/ie-university.svg', alto: 72, portada: true, ficha: '/servicios/abre-puertas/' },
   { nombre: 'Aplica', logo: '/images/logos/aplica.png', ancho: 130 },
   { nombre: 'Cooperama', logo: '/images/logos/cooperama.png' },
 

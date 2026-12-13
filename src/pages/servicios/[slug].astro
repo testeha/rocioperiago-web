@@ -106,7 +106,7 @@ const otrosProyectos = proyectosCliente.filter((p) => p.slug !== proyecto.slug &
               </div>
             </div>
             <div>
-              <p class="text-sm text-sage mb-4">Agradecimientos a</p>
+              <p class="text-sm text-sage mb-4">{proyecto.agradecimientos.etiqueta ?? 'Agradecimientos a'}</p>
               <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
                 {proyecto.agradecimientos.agradecimientosA.map((ent) => (
                   ent.logo ? (

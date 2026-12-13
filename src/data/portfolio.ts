@@ -39,7 +39,7 @@ export interface ProyectoCliente {
   galeria?: string[];
   // Bloque "comodín" tras los párrafos del cuerpo: o bien una galería de fotos, o bien
   // un bloque de agradecimientos (proyecto para / agradecimientos a), según convenga a cada ficha.
-  agradecimientos?: { proyectoPara: EntidadLogo; agradecimientosA: EntidadLogo[] };
+  agradecimientos?: { proyectoPara: EntidadLogo; agradecimientosA: EntidadLogo[]; etiqueta?: string }; // etiqueta: título del segundo grupo (por defecto «Agradecimientos a»)
   cita?: { texto: string; autor: string };
   pendiente?: boolean; // true = ficha con contenido de ejemplo, a la espera de los datos reales (lleva noindex y no sale en el sitemap)
   // Vídeos del proyecto: tarjetas que enlazan a YouTube (sin incrustar, así no se cargan cookies de terceros)
@@ -131,6 +131,44 @@ export const proyectosCliente: ProyectoCliente[] = [
       { tipo: 'Celebración', titulo: 'Bodas de oro, 28 de junio', duracion: '23:31', url: 'https://www.youtube.com/watch?v=YRNt6UHO7rc', imagen: '/images/servicios/50-en-camino/bodas-de-oro-28-junio.webp', pos: '62% 30%' },
       { tipo: 'Celebración', titulo: 'Bodas de oro, 29 de junio', duracion: '24:03', url: 'https://www.youtube.com/watch?v=4CMOLw45FeE', imagen: '/images/servicios/50-en-camino/bodas-de-oro-29-junio.webp', pos: '45% 50%' },
     ],
+  },
+  {
+    // Material: achalay.es/abrepuertas y datos de Francisco (dic. 2026)
+    slug: 'abre-puertas',
+    categoria: 'estrategia',
+    categoriaLabel: 'Campaña y landing',
+    titulo: 'Abre Puertas',
+    cliente: 'IE University y Achalay',
+    año: '2026',
+    ubicacion: 'Madrid',
+    tags: ['Campaña', 'Landing', 'Contenidos'],
+    imagenPortada: '',
+    resumenCard:
+      'Campaña de Achalay con IE University: coordinación entre ambas entidades, landing de la campaña y contenidos para la web.',
+    subtitulo:
+      'Una campaña de Achalay, nacida con alumnos del Máster en Dirección Creativa, Contenidos y Branding de IE University, para abrir oportunidades a personas en riesgo de exclusión.',
+    cuerpoTitulo: 'Hay puertas que nunca se abren solas',
+    cuerpoParrafos: [
+      'Abre Puertas es la campaña de la Asociación Achalay para dar a conocer su trabajo con personas en riesgo de exclusión, especialmente personas con discapacidad intelectual, y sumar socios, donantes y voluntarios.',
+      'La idea nació como trabajo final de alumnos del Máster en Dirección Creativa, Contenidos y Branding de IE University. Coordiné a Achalay y a IE University para llevarla a cabo, y desde Testeha Estudio hicimos la landing de la campaña y sus contenidos.',
+    ],
+    elProyecto:
+      'Campaña de sensibilización y captación de Achalay, desarrollada en colaboración con IE University.',
+    miTrabajo: [
+      'Coordinación entre Achalay e IE University',
+      'Desarrollo de la campaña',
+      'Landing de la campaña, con Testeha Estudio',
+      'Contenidos para la web',
+    ],
+    resultado:
+      'Una página propia, achalay.es/abrepuertas, que cuenta el trabajo de Achalay (695 personas beneficiarias, 4 proyectos y más de 100 voluntarios) y lleva a hacerse socio, donar o ayudar.',
+    cta: { texto: 'Ver la campaña', url: 'https://achalay.es/abrepuertas/' },
+    agradecimientos: {
+      proyectoPara: { nombre: 'IE University', logo: '/images/logos/ie-university.svg' },
+      etiqueta: 'Con',
+      agradecimientosA: [{ nombre: 'Achalay', logo: '/images/logos/achalay.png' }],
+    },
+    pendiente: true, // falta la imagen de portada (Francisco la envía)
   },
   {
     slug: 'agencia-bis',
