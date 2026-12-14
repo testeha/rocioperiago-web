@@ -223,7 +223,7 @@ export const proyectosCliente: ProyectoCliente[] = [
     año: 'Desde 2016',
     ubicacion: 'Alcobendas, Madrid',
     tags: ['Contenidos', 'Reportajes', 'Web'],
-    imagenPortada: '',
+    imagenPortada: '/images/servicios/avant-servicios/web-avant-servicios.webp',
     resumenCard:
       'Diez años de contenidos para una empresa de servicios integrales, con la serie de reportajes «Héroes sin capa» durante la pandemia.',
     subtitulo:
