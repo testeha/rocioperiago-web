@@ -42,6 +42,8 @@ export interface ProyectoCliente {
   // un bloque de agradecimientos (proyecto para / agradecimientos a), según convenga a cada ficha.
   agradecimientos?: { proyectoPara: EntidadLogo; agradecimientosA: EntidadLogo[]; etiqueta?: string }; // etiqueta: título del segundo grupo (por defecto «Agradecimientos a»)
   cita?: { texto: string; autor: string };
+  seoTitulo?: string; // <title> de la ficha (tipo de trabajo + nombre), sin « · Rocío Periago»
+  seoDescripcion?: string; // meta description si el subtítulo pasa de 155 caracteres
   pendiente?: boolean; // true = ficha con contenido de ejemplo, a la espera de los datos reales (lleva noindex y no sale en el sitemap)
   // Vídeos del proyecto: tarjetas que enlazan a YouTube (sin incrustar, así no se cargan cookies de terceros)
   piezas?: { titulo: string; fecha: string; url: string }[]; // publicaciones reales enlazadas, sin imagen
@@ -55,6 +57,7 @@ export const proyectosCliente: ProyectoCliente[] = [
     categoria: 'podcast',
     categoriaLabel: 'Podcast y audiovisual',
     titulo: 'Abriendo el Foco',
+    seoTitulo: 'Podcast Abriendo el Foco para Achalay',
     cliente: 'Achalay',
     año: '2025 – 2026',
     ubicacion: 'España',
@@ -100,6 +103,7 @@ export const proyectosCliente: ProyectoCliente[] = [
     categoria: 'podcast',
     categoriaLabel: 'Vídeo documental',
     titulo: '50 en camino',
+    seoTitulo: 'Documental 50 en camino',
     cliente: 'Ángel Camino Lamelas',
     año: '2024',
     ubicacion: 'Madrid',
@@ -141,6 +145,8 @@ export const proyectosCliente: ProyectoCliente[] = [
     categoria: 'estrategia',
     categoriaLabel: 'Campaña y landing',
     titulo: 'Abre Puertas',
+    seoTitulo: 'Campaña Abre Puertas con IE University y Achalay',
+    seoDescripcion: 'Campaña y landing de Achalay con IE University para abrir oportunidades a personas con dificultades: coordinación, contenidos y web con Testeha.',
     cliente: 'IE University y Achalay',
     año: '2026',
     ubicacion: 'Madrid',
@@ -179,6 +185,8 @@ export const proyectosCliente: ProyectoCliente[] = [
     categoria: 'estrategia',
     categoriaLabel: 'Web, contenidos y SEO',
     titulo: 'AVANT Integración Social',
+    seoTitulo: 'Web y SEO para AVANT Integración Social',
+    seoDescripcion: 'Nueva web, contenidos y SEO para un Centro Especial de Empleo de Alcobendas que crea empleo estable para personas con discapacidad.',
     cliente: 'AVANT Integración Social',
     año: 'Desde 2026',
     ubicacion: 'Alcobendas, Madrid',
@@ -219,6 +227,8 @@ export const proyectosCliente: ProyectoCliente[] = [
     categoria: 'estrategia',
     categoriaLabel: 'Contenidos y reportajes',
     titulo: 'AVANT Servicios',
+    seoTitulo: 'Contenidos y reportajes para AVANT Servicios',
+    seoDescripcion: 'Diez años de contenidos web para una empresa de servicios integrales de Madrid y la serie de reportajes «Héroes sin capa» durante la pandemia.',
     cliente: 'AVANT Servicios',
     año: 'Desde 2016',
     ubicacion: 'Alcobendas, Madrid',
@@ -258,6 +268,7 @@ export const proyectosCliente: ProyectoCliente[] = [
     categoria: 'creatividad',
     categoriaLabel: 'Taller',
     titulo: 'Viajar con los sentidos',
+    seoTitulo: 'Taller Viajar con los sentidos en Lorca',
     cliente: 'Ayuntamiento de Lorca',
     año: '2026',
     ubicacion: 'Lorca, Murcia',
