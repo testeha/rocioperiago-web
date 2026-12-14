@@ -215,6 +215,45 @@ export const proyectosCliente: ProyectoCliente[] = [
     cta: { texto: 'Visitar avantsocial.es', url: 'https://avantsocial.es/' },
   },
   {
+    slug: 'avant-servicios',
+    categoria: 'estrategia',
+    categoriaLabel: 'Contenidos y reportajes',
+    titulo: 'AVANT Servicios',
+    cliente: 'AVANT Servicios',
+    año: 'Desde 2016',
+    ubicacion: 'Alcobendas, Madrid',
+    tags: ['Contenidos', 'Reportajes', 'Web'],
+    imagenPortada: '',
+    resumenCard:
+      'Diez años de contenidos para una empresa de servicios integrales, con la serie de reportajes «Héroes sin capa» durante la pandemia.',
+    subtitulo:
+      'Diez años al frente de los contenidos de una empresa de servicios integrales para comunidades y empresas de Madrid, con una serie de reportajes durante la pandemia: «Héroes sin capa».',
+    cuerpoTitulo: 'Héroes sin capa',
+    cuerpoParrafos: [
+      'AVANT Servicios presta servicios de recepción, conserjería, limpieza, control de accesos, jardinería y mantenimiento a comunidades de vecinos y empresas de la Comunidad de Madrid. Forma parte del Grupo Fiteni y tiene su oficina en Alcobendas.',
+      'Desde hace diez años me ocupo de los contenidos de su web: los escribo, los planifico y publico los artículos del blog. La web la hicimos en Testeha Estudio.',
+      'Durante el confinamiento de 2020 escribí «Héroes sin capa», una serie de reportajes que puso en valor el trabajo de los colectivos que seguían trabajando mientras la mayoría de la población estaba en casa: farmacias, pequeño comercio, clínicas veterinarias, servicios de limpieza.',
+    ],
+    elProyecto:
+      'Responsable de los contenidos de la web de AVANT Servicios: redacción, planificación y publicación del blog, y reportajes propios como la serie «Héroes sin capa».',
+    miTrabajo: [
+      'Responsable de los contenidos de la web',
+      'Redacción y publicación de los artículos del blog',
+      'Serie de reportajes «Héroes sin capa» (2020)',
+      'Diseño y desarrollo web, con Testeha Estudio',
+    ],
+    resultado:
+      'Una web con contenido propio y continuado durante una década, y una serie de reportajes que dio visibilidad a trabajos esenciales durante la pandemia.',
+    piezasTitulo: 'Héroes sin capa, la serie',
+    piezas: [
+      { titulo: 'La gran labor de las farmacias de Alcobendas frente al coronavirus', fecha: 'Abril 2020', url: 'https://avantservicios.com/farmacias-de-alcobendas/' },
+      { titulo: 'La importancia del pequeño comercio durante la crisis del coronavirus', fecha: 'Abril 2020', url: 'https://avantservicios.com/pequeno-comercio-alcobendas/' },
+      { titulo: 'Mucho más que cuidar perros y gatos. Veterinarios, profesionales sanitarios muchas veces invisibilizados', fecha: 'Mayo 2020', url: 'https://avantservicios.com/clinicas-veterinarias-alcobendas/' },
+      { titulo: 'Los servicios de limpieza, un colectivo olvidado pero fundamental', fecha: 'Diciembre 2020', url: 'https://avantservicios.com/servicios-limpieza/' },
+    ],
+    cta: { texto: 'Visitar avantservicios.com', url: 'https://avantservicios.com/' },
+  },
+  {
     slug: 'agencia-bis',
     categoria: 'estrategia',
     categoriaLabel: 'Estrategia y contenidos',
