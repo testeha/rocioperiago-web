@@ -254,6 +254,43 @@ export const proyectosCliente: ProyectoCliente[] = [
     cta: { texto: 'Visitar avantservicios.com', url: 'https://avantservicios.com/' },
   },
   {
+    slug: 'viajar-con-los-sentidos',
+    categoria: 'creatividad',
+    categoriaLabel: 'Taller',
+    titulo: 'Viajar con los sentidos',
+    cliente: 'Ayuntamiento de Lorca',
+    año: '2026',
+    ubicacion: 'Lorca, Murcia',
+    tags: ['Taller', 'Lectura', 'Cuadernos de viaje'],
+    imagenPortada: '/images/servicios/viajar-con-los-sentidos/taller-biblioteca-pilar-barnes.webp',
+    resumenCard:
+      'Taller de cuadernos de viaje a partir de un texto literario para jóvenes lectores de la Red de Bibliotecas de Lorca.',
+    subtitulo:
+      'Un taller de creación de cuadernos de viaje a partir de un texto literario, para jóvenes lectores, en la Biblioteca Municipal Pilar Barnés de Lorca.',
+    cuerpoTitulo: 'Un destino contado con los cinco sentidos',
+    cuerpoParrafos: [
+      'El 20 de abril de 2026 impartí el taller «Viajar con los sentidos» en la Biblioteca Municipal Pilar Barnés, en dos sesiones de mañana para estudiantes de secundaria.',
+      'El taller parte de una lectura previa. Con ella, cada asistente elabora su propio cuaderno de viaje: explora un destino y su entorno a través de los cinco sentidos.',
+      'Formó parte del programa municipal por el Día Internacional del Libro y del ciclo juvenil «8 días JL», dentro del proyecto «Leer, comprender y crear: La lectura, una reacción en cadena» de la Red Municipal de Bibliotecas de Lorca, subvencionado en parte por el Ministerio de Cultura.',
+    ],
+    elProyecto:
+      'Taller de escritura y creación de cuadernos de viaje para jóvenes lectores, dentro de la programación de la Red Municipal de Bibliotecas de Lorca.',
+    miTrabajo: [
+      'Diseño del taller a partir de un texto literario',
+      'Impartición de dos sesiones con alumnado de secundaria',
+      'Acompañamiento en la creación de cada cuaderno de viaje',
+    ],
+    resultado:
+      'Dos sesiones en la Biblioteca Pilar Barnés en las que cada participante salió con su propio cuaderno de viaje.',
+    piezasTitulo: 'Lo que se publicó',
+    piezas: [
+      { titulo: 'Crónica del taller en el blog de la Red Municipal de Bibliotecas de Lorca', fecha: 'Abril 2026', url: 'https://bibliotecasmunicipalesdelorca.blogspot.com/2026/04/viajar-con-los-sentidos-con-rocio.html' },
+      { titulo: 'Convocatoria en la web del Ayuntamiento de Lorca', fecha: 'Abril 2026', url: 'https://www.lorca.es/noticias/noticias.asp?idn=19761' },
+      { titulo: 'Programa del Día del Libro y del ciclo «8 días JL»', fecha: 'Abril 2026', url: 'https://www.lorca.es/noticias/noticias.asp?idn=19815' },
+      { titulo: 'La publicación de las bibliotecas de Lorca en Instagram', fecha: 'Abril 2026', url: 'https://www.instagram.com/p/DX7IpP2gA2K/' },
+    ],
+  },
+  {
     slug: 'agencia-bis',
     categoria: 'estrategia',
     categoriaLabel: 'Estrategia y contenidos',
