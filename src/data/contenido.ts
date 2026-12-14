@@ -148,7 +148,7 @@ export const premios: Premio[] = [
   },
   {
     año: '2017',
-    nombre: 'Premio Prensa Manos Unidas',
+    nombre: 'Premio Prensa de Manos Unidas',
     sub: '«De las calles de Recife a los fogones» · El País',
     icono: 'medalla',
   },
