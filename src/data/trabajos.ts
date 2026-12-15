@@ -65,7 +65,7 @@ export const trabajos: Trabajo[] = [
     tema: 'ambiente',
     temaLabel: 'Medio ambiente',
     año: '2025',
-    url: 'https://revolve.media/features/impact-sunscreen-environment-pollution',
+    url: 'https://revolve.media/features/the-not-so-sunny-side-of-sunscreen/',
     destacado: 'Investigación',
     imagen: '/images/trabajos/filtros-solares.webp',
   },
